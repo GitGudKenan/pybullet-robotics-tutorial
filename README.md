@@ -62,7 +62,7 @@ The tutorial is organized into seven progressive sections.
 | 01 | [Getting Started](01_getting_started/lesson.md) | PyBullet, simulation, physics, gravity |
 | 02 | [Robot Model](02_robot_model/lesson.md) | URDF, joints, links, robot structure |
 | 03 | [Kinematics](03_kinematics/lesson.md) | FK, IK, TCP, grippers, numerical damping |
-| 04 | Trajectory Planning | Linear, cubic, quintic and Cartesian trajectories |
+| 04 | [Trajectory Planning](04_trajectory_planning/lesson.md) | Linear, cubic, quintic and Cartesian trajectories |
 | 05 | Motion Planning | Collision detection, RRT, RRT-Connect |
 | 06 | Robot Control | PID, torque control, gravity compensation, inverse dynamics |
 | 07 | Final Project | Complete pick-and-place application |
@@ -156,7 +156,7 @@ The external myCobot model includes an approximate TCP definition and unvalidate
 - [x] 01 — Getting Started
 - [x] 02 — Robot Model
 - [x] 03 — Kinematics
-- [ ] 04 — Trajectory Planning
+- [x] 04 — Trajectory Planning
 - [ ] 05 — Motion Planning
 - [ ] 06 — Robot Control
 - [ ] 07 — Final Project
