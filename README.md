@@ -1,18 +1,21 @@
 # PyBullet Robotics Tutorial
 
-A practical, step-by-step introduction to robotics simulation, kinematics, trajectory planning, motion planning, and robot control using Python and PyBullet.
+A practical, step-by-step introduction to robotic manipulation using
+Python and the PyBullet physics simulator.
+
+The tutorial progresses from basic simulation concepts to a complete
+industrial pick-and-place application using RRT-Connect motion planning
+and PID control with gravity compensation.
 
 ## Overview
 
-This project is an educational tutorial designed to introduce students to the fundamental concepts of robotic manipulation through practical simulation examples.
+This project is designed for students, engineers, and anyone interested
+in learning robotics through practical simulation.
 
-Using the PyBullet physics simulator, students will gradually develop an understanding of how robotic manipulators are modeled, how their motion is calculated, how collision-free paths are planned, and how robot motion is controlled.
-
-The tutorial combines theoretical explanations, mathematical foundations, Python implementations, and practical experiments.
+The tutorial combines robotics theory, mathematical foundations,
+readable Python implementations, and interactive physics simulations.
 
 ## Robot Models
-
-The tutorial uses two robotic manipulators:
 
 ### Franka Emika Panda
 
@@ -20,72 +23,61 @@ The tutorial uses two robotic manipulators:
 - Seven degrees of freedom.
 - Parallel gripper with two prismatic joints.
 - Built-in PyBullet URDF model.
-- Used to demonstrate robot modelling, kinematics, trajectory planning, motion planning, and control.
+- Used for kinematics, trajectory planning, motion planning,
+  robot control, and physical manipulation.
 
 ### Elephant Robotics myCobot 280 M5
 
 - Six revolute arm joints.
 - Six degrees of freedom.
-- Parallel gripper with dependent revolute joints.
+- Gripper with dependent revolute joints.
 - External URDF model adapted for PyBullet.
-- Used to demonstrate external robot integration, gripper control, kinematics, and numerical inverse kinematics.
+- Used for external robot integration, kinematics,
+  numerical inverse kinematics, and gripper control.
 
-Additional model information is available in the [myCobot model documentation](assets/robots/mycobot_280_m5/README.md).
+Additional information is available in the
+[myCobot model documentation](assets/robots/mycobot_280_m5/README.md).
 
 ## Learning Objectives
 
-By completing this tutorial, students will be able to:
+By completing this tutorial, students will learn how to:
 
-- Understand the fundamentals of physics-based robotics simulation.
-- Load and inspect robotic manipulators using URDF models.
-- Import and adapt external robot models.
-- Understand robot joints, coordinate frames, and kinematic chains.
-- Define and use Tool Center Point (TCP) frames.
+- Create physics-based robotics simulations.
+- Load and inspect URDF robot models.
+- Import external robotic manipulators.
+- Work with joints, links, coordinate frames, and TCP frames.
 - Calculate forward and inverse kinematics.
-- Understand kinematic redundancy and singularities.
-- Evaluate numerical inverse kinematics accuracy.
-- Control robotic grippers with dependent joints.
-- Generate joint-space trajectories using linear, cubic, and quintic interpolation.
+- Understand kinematic redundancy and numerical IK.
+- Generate linear, cubic, and quintic joint-space trajectories.
 - Generate Cartesian-space trajectories.
-- Detect collisions between robots and their environment.
-- Implement sampling-based motion planning algorithms, including RRT and RRT-Connect.
-- Understand and implement PID-based robot control.
-- Apply inverse dynamics and gravity compensation.
-- Develop a complete robotic pick-and-place application.
+- Detect robot-environment and self-collisions.
+- Implement RRT and RRT-Connect motion planning.
+- Optimize and visualize planned paths.
+- Execute trajectories using physical joint motors.
+- Implement PID control with gravity compensation.
+- Perform physical pick-and-place manipulation.
 
 ## Tutorial Structure
 
-The tutorial is organized into seven progressive sections.
-
-| Section | Topic | Main concepts |
+| Section | Topic | Main Concepts |
 |---|---|---|
-| 01 | [Getting Started](01_getting_started/lesson.md) | PyBullet, simulation, physics, gravity |
-| 02 | [Robot Model](02_robot_model/lesson.md) | URDF, joints, links, robot structure |
-| 03 | [Kinematics](03_kinematics/lesson.md) | FK, IK, TCP, grippers, numerical damping |
+| 01 | [Getting Started](01_getting_started/lesson.md) | Simulation, physics, gravity |
+| 02 | [Robot Model](02_robot_model/lesson.md) | URDF, joints, links |
+| 03 | [Kinematics](03_kinematics/lesson.md) | FK, IK, TCP, grippers |
 | 04 | [Trajectory Planning](04_trajectory_planning/lesson.md) | Linear, cubic, quintic and Cartesian trajectories |
-| 05 | Motion Planning | Collision detection, RRT, RRT-Connect |
-| 06 | Robot Control | PID, torque control, gravity compensation, inverse dynamics |
-| 07 | Final Project | Complete pick-and-place application |
-
-Each section combines theoretical explanations, mathematical foundations, practical Python examples, and simulation experiments.
-
-## Technologies
-
-- **Python 3.11** – Main programming language.
-- **PyBullet 3.2.7** – Physics simulation and robotics engine.
-- **NumPy** – Numerical computations and mathematical operations.
-- **Matplotlib** – Visualization and plotting.
-- **Conda** – Python environment and dependency management.
+| 05 | [Motion Planning](05_motion_planning/lesson.md) | Collision detection, RRT, RRT-Connect |
+| 06 | [Robot Control](06_robot_control/lesson.md) | Position control, physical grasping |
+| 07 | [Final Project](07_final_project/lesson.md) | Industrial manipulation, PID, gravity compensation |
 
 ## Getting Started
 
-To install the project dependencies and prepare the development environment, follow the [Installation Guide](INSTALLATION.md).
+Follow the [Installation Guide](INSTALLATION.md) to prepare the
+development environment.
 
-The project uses a Conda environment defined in `environment.yml`.
-
-Activate the environment:
+Create and activate the Conda environment:
 
 ```bash
+conda env create -f environment.yml
 conda activate pybullet-tutorial
 ```
 
@@ -95,16 +87,97 @@ Run the first simulation:
 python 01_getting_started/simulation_basics.py
 ```
 
+All commands should be executed from the project root directory.
+
+## Example Simulations
+
+### Robot Kinematics
+
+```bash
+python 03_kinematics/forward_kinematics.py
+python 03_kinematics/inverse_kinematics.py
+```
+
+### Trajectory Planning
+
+```bash
+python 04_trajectory_planning/quintic_trajectory.py
+python 04_trajectory_planning/cartesian_trajectory.py
+```
+
+### Motion Planning
+
+```bash
+python 05_motion_planning/run_rrt.py
+python 05_motion_planning/run_rrt_connect.py
+```
+
+### Physical Pick-and-Place
+
+```bash
+python 06_robot_control/pick_and_place.py
+```
+
+## Final Project
+
+The final project demonstrates a complete industrial manipulation
+application using the seven-DOF Franka Panda robot.
+
+The simulated workcell contains two industrial portals, additional
+obstacles, two objects, and two pick-and-place stations.
+
+The application integrates:
+
+- Numerical inverse kinematics.
+- Robot-environment and self-collision checking.
+- Carried-object collision checking.
+- RRT-Connect motion planning.
+- Path smoothing and optimization.
+- Continuous quintic trajectory generation.
+- PID torque control with gravity compensation.
+- Velocity filtering and integral anti-windup.
+- Torque and torque-rate limiting.
+- Physical grasping through contact and friction.
+- Placement accuracy and transport contact verification.
+
+All motion paths are planned before physical execution begins.
+
+Run the final application:
+
+```bash
+python 07_final_project/main.py
+```
+
+### Final Project Architecture
+
+| Module | Responsibility |
+|---|---|
+| `config.py` | Simulation and controller parameters |
+| `scene.py` | Robot and industrial workcell |
+| `kinematics.py` | Inverse kinematics |
+| `collision.py` | Collision checking |
+| `rrt_connect.py` | Motion planning and path optimization |
+| `trajectory.py` | Trajectory generation |
+| `pid_control.py` | PID control and gravity compensation |
+| `pick_and_place.py` | Manipulation tasks |
+| `main.py` | Application entry point |
+
+The modules are intentionally separated to make the application easier
+to understand, maintain, and extend.
+
+## Technologies
+
+- Python 3.11
+- PyBullet 3.2.7
+- NumPy
+- Matplotlib
+- Conda
+
 ## Prerequisites
 
-Students should have basic familiarity with:
+Basic knowledge of Python, linear algebra, and calculus is recommended.
 
-- Python programming.
-- Linear algebra and vectors.
-- Basic calculus.
-- Fundamental concepts of robotics are helpful but not required.
-
-The tutorial introduces the necessary robotics concepts progressively.
+Previous robotics experience is helpful but not required.
 
 ## Project Structure
 
@@ -121,52 +194,39 @@ pybullet-robotics-tutorial/
 │   ├── images/
 │   ├── plots/
 │   └── robots/
-│       └── mycobot_280_m5/
 ├── .gitignore
 ├── environment.yml
 ├── INSTALLATION.md
 └── README.md
 ```
 
-## Learning Approach
-
-Each tutorial section is intended to include:
-
-1. **Learning objectives** – What you should understand after completing the section.
-2. **Theory** – Explanations of the relevant robotics concepts.
-3. **Mathematical foundations** – Equations and their practical meaning.
-4. **Implementation** – Step-by-step Python examples.
-5. **Experiments and results** – Practical simulations and numerical analysis.
-6. **Key takeaways** – A summary of the most important concepts.
-
-Students are encouraged to modify the examples, experiment with different parameters, and observe how these changes affect the simulated robot.
-
 ## Simulation Limitations
 
 This project is intended for educational and simulation purposes.
 
-Numerical kinematic accuracy should not be confused with the positioning accuracy of a physical robot.
+Numerical simulation accuracy should not be confused with the
+positioning accuracy of a physical robot.
 
-The external myCobot model includes an approximate TCP definition and unvalidated inertial parameters. Further validation is required before using the model for physically accurate dynamic simulations.
+The external myCobot model includes an approximate TCP definition
+and unvalidated inertial parameters.
+
+The simulated control algorithms and parameters must be independently
+validated before use on physical robotic systems.
 
 ## Project Status
 
-**Work in progress.**
+All seven tutorial sections are implemented.
 
 - [x] 01 — Getting Started
 - [x] 02 — Robot Model
 - [x] 03 — Kinematics
 - [x] 04 — Trajectory Planning
-- [ ] 05 — Motion Planning
-- [ ] 06 — Robot Control
-- [ ] 07 — Final Project
-
-Tutorial sections and practical examples are being developed progressively.
+- [x] 05 — Motion Planning
+- [x] 06 — Robot Control
+- [x] 07 — Final Project
 
 ## Acknowledgements and References
 
-This project uses the open-source PyBullet physics simulation engine and builds upon established robotics concepts and algorithms.
-
-- [PyBullet – Official GitHub Repository](https://github.com/bulletphysics/bullet3)
+- [PyBullet – Official Repository](https://github.com/bulletphysics/bullet3)
 - [PyBullet Quickstart Guide](https://github.com/bulletphysics/bullet3/blob/master/docs/pybullet_quickstart_guide/PyBulletQuickstartGuide.md)
 - [Elephant Robotics – myCobot ROS Repository](https://github.com/elephantrobotics/mycobot_ros)

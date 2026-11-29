@@ -28,3 +28,8 @@ Thumbs.db
 
 # Environment variables
 .env
+
+# Generated simulation output
+camera_output/
+control_contact_diagnostics.csv
+05_motion_planning/results/

@@ -12,6 +12,8 @@ def create_box(
     collision=True,
     orientation=(0, 0, 0, 1)
 ):
+    """Create a static box."""
+
     visual = p.createVisualShape(
         p.GEOM_BOX,
         halfExtents=half_extents,
@@ -80,7 +82,7 @@ def create_rail():
     )
 
 
-def create_scene():
+def create_scene(return_object=False):
     """Create the robot workcell."""
 
     p.setAdditionalSearchPath(pybullet_data.getDataPath())
@@ -130,11 +132,12 @@ def create_scene():
     )
 
     # Manipulated object
-    p.loadURDF(
+    object_id = p.loadURDF(
         "cube_small.urdf",
         basePosition=[0.55, -0.25, 0.66]
     )
 
+    # Workspace labels
     p.addUserDebugText(
         "PICK",
         [0.55, -0.25, 0.69],
@@ -148,6 +151,9 @@ def create_scene():
         textColorRGB=[0, 0.9, 0.2],
         textSize=1.4
     )
+
+    if return_object:
+        return robot_id, table_id, obstacle_ids, object_id
 
     return robot_id, table_id, obstacle_ids
 
