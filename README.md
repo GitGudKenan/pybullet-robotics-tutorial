@@ -243,3 +243,16 @@ their original licensing terms. See the
 The myCobot models originate from the
 [Elephant Robotics repository](https://github.com/elephantrobotics/mycobot_ros)
 and have been adapted for use in PyBullet.
+
+## License
+
+The original tutorial code and documentation are licensed under the
+[MIT License](LICENSE).
+
+The third-party myCobot robot models and associated mesh assets retain
+their original licensing terms. See the
+[BSD 3-Clause License](assets/robots/mycobot_280_m5/LICENSE).
+
+The myCobot models originate from the
+[Elephant Robotics repository](https://github.com/elephantrobotics/mycobot_ros)
+and have been adapted for use in PyBullet.
