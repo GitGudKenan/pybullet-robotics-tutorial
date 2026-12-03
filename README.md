@@ -230,4 +230,5 @@ All seven tutorial sections are implemented.
 - [PyBullet – Official Repository](https://github.com/bulletphysics/bullet3)
 - [PyBullet Quickstart Guide](https://github.com/bulletphysics/bullet3/blob/master/docs/pybullet_quickstart_guide/PyBulletQuickstartGuide.md)
 - [Elephant Robotics – myCobot ROS Repository](https://github.com/elephantrobotics/mycobot_ros)
+- [BotsTest](https://botstest.com/) [tabletop robot-arm roadmap](https://botstest.com/roadmaps/learn/first-tabletop-arm/) - Companion for defining a pick-and-place task and documenting calibration and reachability.
 
